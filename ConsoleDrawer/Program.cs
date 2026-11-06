@@ -25,7 +25,7 @@ namespace DrawingProject
             DrawEdges();
             Menu();
             Console.SetCursorPosition(Console.WindowWidth / 2, Console.WindowHeight / 2);
-            Console.ReadKey();;
+            Console.ReadKey(); ;
             char drawchar = '█';
             while (true)
             {
@@ -141,33 +141,59 @@ namespace DrawingProject
                 }
 
             }
-            
+
         }
-        private static void Menu()
+        private static int Menu()
         {
-            Console.SetCursorPosition(Console.WindowWidth / 2 - 10, Console.WindowHeight / 2 - 12);
-            Console.WriteLine("╔══════════════════╗");
-            Console.SetCursorPosition(Console.WindowWidth / 2 - 5, Console.WindowHeight / 2 - 11);
-            Console.WriteLine("Létrehozás");
-            Console.SetCursorPosition(Console.WindowWidth / 2 - 10, Console.WindowHeight / 2 - 11);
-            Console.WriteLine("║");
-            Console.SetCursorPosition(Console.WindowWidth / 2 + 9, Console.WindowHeight / 2 - 11);
-            Console.WriteLine("║");
-            Console.SetCursorPosition(Console.WindowWidth / 2 - 10, Console.WindowHeight / 2 - 10);
-            Console.WriteLine("╚══════════════════╝");
+            string[] options = { "Letrehozas", "Betoltes", "Mentes", "Kilepes" };
+            int selected = 0;
+            ConsoleKey key;
+            do
+            {
+                DrawMenu(options, selected);
+                key = Console.ReadKey(true).Key;
+                if (key == ConsoleKey.UpArrow)
+                {
+                    selected = (selected - 1 + options.Length) % options.Length;
+                }
+                else if (key == ConsoleKey.DownArrow)
+                {
+                    selected = (selected + 1) % options.Length;
+                }
 
-            Console.SetCursorPosition(Console.WindowWidth / 2 - 10, Console.WindowHeight / 2 - 8);
-            Console.WriteLine("╔══════════════════╗");
-            Console.SetCursorPosition(Console.WindowWidth / 2 - 5, Console.WindowHeight / 2 - 7);
-            Console.WriteLine("Betöltés");
-            Console.SetCursorPosition(Console.WindowWidth / 2 - 10, Console.WindowHeight / 2 - 7);
-            Console.WriteLine("║");
-            Console.SetCursorPosition(Console.WindowWidth / 2 + 9, Console.WindowHeight / 2 - 7);
-            Console.WriteLine("║");
-            Console.SetCursorPosition(Console.WindowWidth / 2 - 10, Console.WindowHeight / 2 - 6);
-            Console.WriteLine("╚══════════════════╝");
-
+            } while (key != ConsoleKey.Enter);
+            Console.ResetColor();
+            Console.Clear();
+            return selected;
         }
+
+        private static void DrawMenu(string[] options, int selected)
+
+        {
+            int width = 26;
+            int startX = (Console.WindowWidth - width) / 2;
+            int startY = (Console.WindowHeight - options.Length * 2) / 2;
+            Console.Clear();
+            DrawEdges();
+            for (int i = 0; i < options.Length; i++)
+            {
+                Console.SetCursorPosition(startX, startY + i * 2);
+                if (i == selected)
+                {
+                    Console.BackgroundColor = ConsoleColor.White;
+                    Console.ForegroundColor = ConsoleColor.Black;
+                }
+                else
+                {
+                    Console.BackgroundColor = ConsoleColor.DarkGray;
+
+                    Console.ForegroundColor = ConsoleColor.White;
+                }
+                    string text = "  " + options[i];
+                    Console.Write(text.PadRight(width));
+                    Console.ResetColor();
+                }
+            }
         private static void DrawEdges()
         {
             Console.Write("╔");
