@@ -32,6 +32,9 @@ namespace DrawingProject
                 var key = Console.ReadKey(true);
                 switch (key.Key)
                 {
+                    case ConsoleKey.Escape:
+                        Menu();
+                        break;
                     case ConsoleKey.UpArrow:
                         if (Console.CursorTop > 0)
                         {
@@ -160,10 +163,81 @@ namespace DrawingProject
                 {
                     selected = (selected + 1) % options.Length;
                 }
+                else if (key == ConsoleKey.Enter)
+                {
+                    switch (selected)
+                    {
+                        case 0:
+                            Console.Clear();
+                            DrawEdges();
+                            Slots();
+                            break;
+                        case 1:
+                            Console.Clear();
+                            DrawEdges();
+                            break;
+                        case 2:
+                            Console.Clear();
+                            DrawEdges();
+                            Slots();
+                            break;
+                        case 3:
+                            Environment.Exit(0);
+                            break;
+                    }
+                }
 
             } while (key != ConsoleKey.Enter);
             Console.ResetColor();
             Console.Clear();
+            DrawEdges();
+            Console.SetCursorPosition(Console.WindowWidth / 2, Console.WindowHeight / 2);
+            return selected;
+        }
+        private static int Slots()
+        {
+            string[] options = { "Slot 1", "Slot 2", "Slot 3", "Slot 4" };
+            int selected = 0;
+            ConsoleKey key;
+            do
+            {
+                DrawMenu(options, selected);
+                key = Console.ReadKey(true).Key;
+                if (key == ConsoleKey.UpArrow)
+                {
+                    selected = (selected - 1 + options.Length) % options.Length;
+                }
+                else if (key == ConsoleKey.DownArrow)
+                {
+                    selected = (selected + 1) % options.Length;
+                }
+                else if (key == ConsoleKey.Enter)
+                {
+                    switch (selected)
+                    {
+                        case 0:
+                            Console.Clear();
+                            DrawEdges();
+                            break;
+                        case 1:
+                            Console.Clear();
+                            DrawEdges();
+                            break;
+                        case 2:
+                            Console.Clear();
+                            DrawEdges();
+                            break;
+                        case 3:
+                            Console.Clear();
+                            DrawEdges();
+                            break;
+                    }
+                }
+            } while (key != ConsoleKey.Enter);
+            Console.ResetColor();
+            Console.Clear();
+            DrawEdges();
+            Console.SetCursorPosition(Console.WindowWidth / 2, Console.WindowHeight / 2);
             return selected;
         }
 
