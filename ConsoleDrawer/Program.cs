@@ -134,7 +134,7 @@ namespace DrawingProject
                         break;
                     case
                         ConsoleKey.Add:
-                        Console.ForegroundColor = ConsoleColor.White;
+                        Console.ForegroundColor = ConsoleColor.White;         
                         break;
                     case ConsoleKey.F:
                         Console.BackgroundColor = ConsoleColor.Red;
@@ -213,6 +213,10 @@ namespace DrawingProject
                 {
                     selected = (selected + 1) % options.Length;
                 }
+                else if (key == ConsoleKey.Backspace)
+                {
+                    Menu();
+                }
                 else if (key == ConsoleKey.Enter)
                 {
                     switch (selected)
@@ -259,6 +263,10 @@ namespace DrawingProject
                 {
                     selected = (selected + 1) % options.Length;
                 }
+                else if (key == ConsoleKey.Backspace)
+                {
+                    Slots();
+                }
                 else if (key == ConsoleKey.Enter)
                 {
                     switch (selected)
@@ -278,7 +286,7 @@ namespace DrawingProject
                         case 3:
                             Console.Clear();
                             DrawEdges();
-                            break;
+                            break; 
                     }
                 }
             } while (key != ConsoleKey.Enter);
@@ -291,7 +299,7 @@ namespace DrawingProject
         private static void DrawMenu(string[] options, int selected)
 
         {
-            int width = 26;
+            int width = 35;
             int startX = (Console.WindowWidth - width) / 2;
             int startY = (Console.WindowHeight - options.Length * 2) / 2;
             Console.Clear();
