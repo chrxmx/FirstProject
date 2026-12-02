@@ -22,6 +22,19 @@ namespace DrawingProject
 
         static void Main(string[] args)
         {
+            char[,] canvas = new char[Console.WindowHeight, Console.WindowWidth];
+            ConsoleColor[,] foreground = new ConsoleColor[Console.WindowHeight, Console.WindowWidth];
+            ConsoleColor[,] background = new ConsoleColor[Console.WindowHeight, Console.WindowWidth];
+
+            for (int y = 0; y < Console.WindowHeight; y++)
+            {
+                for (int x = 0; x < Console.WindowWidth; x++)
+                {
+                    canvas[y, x] = ' ';
+                    foreground[y, x] = ConsoleColor.Gray;
+                    background[y, x] = ConsoleColor.Black;
+                }
+            }
             DrawEdges();
             Menu();
             Console.SetCursorPosition(Console.WindowWidth / 2, Console.WindowHeight / 2);
@@ -34,17 +47,14 @@ namespace DrawingProject
                 {
                     case ConsoleKey.Escape:
                         Menu();
+                        RestoreCanvas(canvas, foreground, background);
                         break;
                     case ConsoleKey.UpArrow:
                         if (Console.CursorTop > 0)
                         {
                             Console.SetCursorPosition(Console.CursorLeft, Console.CursorTop - 1);
                         }
-                        if (Console.CapsLock)
-                        {
-                            Console.Write(drawchar);
-                            Console.SetCursorPosition(Console.CursorLeft, Console.CursorTop - 1);
-                        }
+                        DrawCharacter(canvas, foreground, background, drawchar);
                         break;
                     case ConsoleKey.DownArrow:
                         if (Console.CursorTop < Console.WindowHeight - 2)
@@ -80,7 +90,7 @@ namespace DrawingProject
                         }
                         break;
                     case ConsoleKey.Spacebar:
-                        Console.Write(drawchar);
+                        DrawCharacter(canvas, foreground, background, drawchar);
                         break;
                     case ConsoleKey.F1:
                         drawchar = '█';
@@ -134,7 +144,7 @@ namespace DrawingProject
                         break;
                     case
                         ConsoleKey.Add:
-                        Console.ForegroundColor = ConsoleColor.White;         
+                        Console.ForegroundColor = ConsoleColor.White;
                         break;
                     case ConsoleKey.F:
                         Console.BackgroundColor = ConsoleColor.Red;
@@ -146,6 +156,40 @@ namespace DrawingProject
             }
 
         }
+        private static void DrawCharacter(char[,] canvas, ConsoleColor[,] foreground, ConsoleColor[,] background, char drawchar)
+        {
+            int x = Console.CursorLeft;
+            int y = Console.CursorTop;
+
+            canvas[y, x] = drawchar;
+            foreground[y, x] = Console.ForegroundColor;
+            background[y, x] = Console.BackgroundColor;
+
+            Console.Write(drawchar);
+        }
+        private static void RestoreCanvas(char[,] canvas, ConsoleColor[,] foreground, ConsoleColor[,] background)
+        {
+            Console.Clear();
+            DrawEdges();
+
+            for (int y = 1; y < Console.WindowHeight - 1; y++)
+            {
+                for (int x = 1; x < Console.WindowWidth - 1; x++)
+                {
+                    if (canvas[y, x] != ' ')
+                    {
+                        Console.SetCursorPosition(x, y);
+                        Console.ForegroundColor = foreground[y, x];
+                        Console.BackgroundColor = background[y, x];
+                        Console.Write(canvas[y, x]);
+                    }
+                }
+            }
+
+            Console.ResetColor();
+            Console.SetCursorPosition(Console.WindowWidth / 2, Console.WindowHeight / 2);
+        }
+
         private static int Menu()
         {
             string[] options = { "Letrehozas", "Betoltes", "Mentes", "Kilepes" };
@@ -286,7 +330,7 @@ namespace DrawingProject
                         case 3:
                             Console.Clear();
                             DrawEdges();
-                            break; 
+                            break;
                     }
                 }
             } while (key != ConsoleKey.Enter);
@@ -318,11 +362,11 @@ namespace DrawingProject
 
                     Console.ForegroundColor = ConsoleColor.White;
                 }
-                    string text = "  " + options[i];
-                    Console.Write(text.PadRight(width));
-                    Console.ResetColor();
-                }
+                string text = "  " + options[i];
+                Console.Write(text.PadRight(width));
+                Console.ResetColor();
             }
+        }
         private static void DrawEdges()
         {
             Console.Write("╔");
