@@ -214,18 +214,17 @@ namespace DrawingProject
                         case 0:
                             Console.Clear();
                             DrawEdges();
-                            Slots();
-                            NameSlot();
+                            saveSlot();
                             break;
                         case 1:
                             Console.Clear();
                             DrawEdges();
-                            Slots();
+                            saveSlot();
                             break;
                         case 2:
                             Console.Clear();
                             DrawEdges();
-                            Slots();
+                            saveSlot();
                             break;
                         case 3:
                             Environment.Exit(0);
@@ -293,6 +292,56 @@ namespace DrawingProject
         private static int NameSlot()
         {
             string[] options = { "" };
+            int selected = 0;
+            ConsoleKey key;
+            do
+            {
+                DrawMenu(options, selected);
+                key = Console.ReadKey(true).Key;
+                if (key == ConsoleKey.UpArrow)
+                {
+                    selected = (selected - 1 + options.Length) % options.Length;
+                }
+                else if (key == ConsoleKey.DownArrow)
+                {
+                    selected = (selected + 1) % options.Length;
+                }
+                else if (key == ConsoleKey.Backspace)
+                {
+                    Slots();
+                }
+                else if (key == ConsoleKey.Enter)
+                {
+                    switch (selected)
+                    {
+                        case 0:
+                            Console.Clear();
+                            DrawEdges();
+                            break;
+                        case 1:
+                            Console.Clear();
+                            DrawEdges();
+                            break;
+                        case 2:
+                            Console.Clear();
+                            DrawEdges();
+                            break;
+                        case 3:
+                            Console.Clear();          
+                            DrawEdges();
+                            break;
+                    }
+                }
+            } while (key != ConsoleKey.Enter);
+            Console.ResetColor();
+            Console.Clear();
+            DrawEdges();
+            Console.SetCursorPosition(Console.WindowWidth / 2, Console.WindowHeight / 2);
+            return selected;
+        }
+        private static int saveSlot()
+        {
+            string[] options = {"Jelenlegi"};
             int selected = 0;
             ConsoleKey key;
             do
