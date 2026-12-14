@@ -151,6 +151,11 @@ namespace DrawingProject
                         Console.Clear();
                         DrawEdges();
                         break;
+                    case ConsoleKey.C:
+                        Console.Clear();
+                        DrawEdges();
+                        Console.SetCursorPosition(Console.WindowWidth / 2, Console.WindowHeight / 2);
+                        break;
                 }
 
             }
@@ -160,7 +165,7 @@ namespace DrawingProject
         {
             int x = Console.CursorLeft;
             int y = Console.CursorTop;
-
+                    
             canvas[y, x] = drawchar;
             foreground[y, x] = Console.ForegroundColor;
             background[y, x] = Console.BackgroundColor;
